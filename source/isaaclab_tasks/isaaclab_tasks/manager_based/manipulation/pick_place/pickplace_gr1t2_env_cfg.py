@@ -132,6 +132,23 @@ class ObjectTableSceneCfg(InteractiveSceneCfg):
         spawn=sim_utils.DomeLightCfg(color=(0.75, 0.75, 0.75), intensity=3000.0),
     )
 
+    # Positioned light placed at the upper-right of the scene (+X = right, +Z = up).
+    # Two options below — comment out whichever one you don't want for a given run.
+    # Option A: SphereLight (point light, attenuates with distance, controlled by position).
+    right_top_light = AssetBaseCfg(
+        prim_path="/World/RightTopLight",
+        init_state=AssetBaseCfg.InitialStateCfg(pos=(1.5, 0.55, 2.5)),
+        spawn=sim_utils.SphereLightCfg(color=(1.0, 1.0, 1.0), intensity=10000.0, radius=0.1),
+    )
+
+    # Option B: DistantLight (directional/sun-like, no attenuation, controlled by rotation).
+    # Rotation tilts the default downward (-Z) beam so it comes from the upper-right.
+    right_top_distant_light = AssetBaseCfg(
+        prim_path="/World/RightTopDistantLight",
+        init_state=AssetBaseCfg.InitialStateCfg(rot=(0.8924, 0.0, 0.3536, -0.2803)),
+        spawn=sim_utils.DistantLightCfg(color=(1.0, 1.0, 1.0), intensity=2500.0),
+    )
+
 
 ##
 # MDP settings
